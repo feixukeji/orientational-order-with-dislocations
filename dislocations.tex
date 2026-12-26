@@ -1,0 +1,51 @@
+% Schematic of lattice slip and a low-angle tilt boundary.
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small,
+    lattice/.style={line width=.35pt,black!35}, slip/.style={line width=1.35pt,accent},
+    arrow/.style={->,line width=.9pt,accent}]
+\begin{scope}
+\begin{scope}[x=.91cm,y=.91cm]
+\clip (-3.1,-1.48) rectangle (3.1,1.49);
+\foreach \j in {-2,...,1}{
+  \foreach \i in {-4,...,4}{
+    \begin{scope}[shift={({\i+.5*\j},{.866*\j-.28867})}]
+    \draw[lattice] (0,0)--(1,0)--(.5,.866)--cycle;
+    \fill[black!65] (0,0) circle (1.15pt);
+    \end{scope}
+  }
+}
+\foreach \i in {-1,...,2}{
+  \draw[slip] (\i,-.28867)--({\i+.5},.57733) (\i,-.28867)--({\i-.5},.57733);
+}
+\foreach \i in {-1.5,2.5}{
+ \fill[accent!18] ({\i-.5},-.28867)--({\i+.5},-.28867)--(\i,.57733)--cycle;
+ \draw[accent,thick,->] ({\i-.5},-.28867)--({\i+.5},-.28867)--(\i,.57733)--({\i-.39},-.098);
+ \fill[accent] (\i,0) circle (2.3pt);
+}
+\node[fill=white,inner sep=1.5pt] at (-1.5,-.8) {$+b_1$};
+\node[fill=white,inner sep=1.5pt] at (2.5,-.8) {$-b_1$};
+\draw[arrow] (-.55,.97)--(.55,.97) node[right,fill=white,inner sep=1pt] {$b_1$};
+\end{scope}
+\end{scope}
+\begin{scope}[shift={(7.35,0)}]
+\foreach \d in {-1,1}{
+ \begin{scope}
+ \clip ({.15*\d},-1.35) rectangle ({2.92*\d},1.35);
+ \begin{scope}[rotate={-5*\d}]
+ \foreach \j in {-4,...,3}{
+  \draw[lattice] (-3.5,{.45*\j})--(3.5,{.45*\j});
+  \foreach \i in {-6,...,6}{
+   \fill[black!65] ({.52*\i+.26*\j},{.45*\j}) circle (.86pt);
+  }
+ }
+ \draw[black!80,->,thick] ({1.5*\d-.8},0)--({1.5*\d+.8},0);
+ \end{scope}
+ \end{scope}
+}
+\draw[black!60,dashed] (0,-1.38)--(0,1.38);
+\foreach \y in {-1.08,-.36,.36,1.08}{
+  \fill[accent] (0,\y) circle (2pt);
+  \draw[arrow] (0,\y)--(.52,\y);
+}
+\draw[<->] (-.42,-.36)--(-.42,.36) node[midway,left,fill=white,inner sep=1pt] {$d$};
+\end{scope}
+\end{tikzpicture}

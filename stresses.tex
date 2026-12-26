@@ -1,0 +1,26 @@
+% The two panels use the same centers. Shading indicates possible stress support.
+\begin{tikzpicture}[font=\small,>=stealth]
+\foreach \x in {0,7.7}{
+ \begin{scope}[shift={(\x,0)}]
+ \fill[black!15,even odd rule] (0,0) circle (1.77) (0,0) circle (.93);
+ \draw[black!60] (0,0) circle (1.77) (0,0) circle (.93);
+ \draw[black!50,dashed] (0,0) circle (.42);
+ \foreach \u/\v in {-.16/.13,.15/.03,-.07/-.18}{
+  \fill (\u,\v) circle (1.5pt);
+ }
+ \node at (0,-.65) {$Q_E$};
+ \draw[->] (-2.43,.48) node[left] {$\tau$}--(-1.41,.31);
+ \ifdim\x pt>0pt
+  \filldraw[fill=white,draw=accent,dashed] (1.31,.22) circle (.54);
+  \fill[accent!30,even odd rule] (1.14,.17) circle (.228) (1.14,.17) circle (.11);
+  \draw[accent] (1.14,.17) circle (.228) (1.14,.17) circle (.11);
+  \draw[->] (2.15,1.17) node[above right,inner sep=1pt] {affine patch}--(1.56,.68);
+  \draw[accent,->] (2.04,-.68) node[right] {$\tau'$}--(1.28,.045);
+ \else
+  \draw[->] (2.10,1.17) node[above right,inner sep=1pt] {small cluster}--(1.48,.36);
+ \fi
+ \fill[accent] (1.14,.17) circle (1.7pt);
+ \draw[accent,thick,fill=white] (1.51,.27) circle (1.8pt);
+ \end{scope}
+}
+\end{tikzpicture}
