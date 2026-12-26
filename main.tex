@@ -65,7 +65,8 @@ factor are $O(e^{-c\beta}|k|^2)$. The zero-strain elastic response differs
 exponentially little from its bare value, and positional correlations obey
 two-sided power bounds in the bulk. The proof constructs discrete stresses
 which give a simultaneous lower bound on the elastic Gram matrix of
-separated neutral clusters.
+separated neutral clusters. The theorem for the triangular crystal is also
+proved in Lean~4.
 \end{abstract}
 
 \section{Order in a planar crystal}\label{intro}
@@ -281,6 +282,14 @@ A preprint by Q.~He \cite[Theorem 1.1]{He} claims rotational symmetry breaking
 at high fugacity in the continuum hard-disk gas, where particles carry no
 reference lattice labels. We are not aware of an earlier proof of orientational
 order for the planar Ariza--Ortiz crystal with a fixed core cost.
+
+A preprint by X.~Bai \cite{Bai} considers a lattice Coulomb gas of Burgers vectors
+on a triangular torus, with at most one unit dislocation at each site. It states that
+at low temperature the transverse response is exponentially small for every positive core
+energy, so the renormalized Young modulus tends to its bare value. This corresponds to
+the elastic response \eqref{elastic}. The bounds here also cover the longitudinal
+polarization, which governs rotations, and give orientational order, positional
+correlations and the infinite-volume state.
 
 \begin{center}
 \small
@@ -1579,6 +1588,54 @@ of the active dual Laplacian off constants. The second is the fractional
 loss in \eqref{hess} under dilation. In the three-site box at $\beta=6$
 these numbers are $9.1701\cdot10^{-5}$ and $2.7265\cdot10^{-4}$.
 
+\section{Formal proof}\label{formal}
+The directory \texttt{lean/} contains a proof of Theorem~\ref{main} in
+Lean~4 \cite{Lean} with Mathlib \cite{Mathlib}. It has no unproved hypotheses.
+Theorems~\ref{sqthm}--\ref{periodthm} have written proofs only.
+
+The file \texttt{Orientation/Statement.lean} defines the model and states the
+theorem as the proposition \texttt{Theorem1}, using only notions from Mathlib.
+All slips are summed and each displacement is integrated over one cell, as
+described after \eqref{ham}. The statement includes positivity of the partition
+function and finiteness of all moments of the slips. Gibbs states are defined by the
+DLR equations for all nonempty finite vertex sets and all bounded measurable
+functions. The absolute constants are chosen before the core energy, the
+temperature and the region.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Paper & Lean\\
+\midrule
+Theorem~\ref{main} & \texttt{main : Theorem1}\\
+\eqref{edge} and the bounds for $\omega_x$ & \texttt{EdgeBound}, \texttt{OrientationBound}\\
+\eqref{charge} & \texttt{ChargeBound}, \texttt{SpectrumBound}\\
+\eqref{elastic}, \eqref{pos} & \texttt{Response}, \texttt{PositionBound}\\
+infinite-volume state & \texttt{InfiniteState}, \texttt{DLR}, \texttt{InfiniteSpectrum}\\
+finite regions, all bounds & \texttt{finite\_volume}\\
+Proposition~\ref{joint} & \texttt{joint\_characteristic}\\
+Lemma~\ref{gramlemma} & \texttt{gram\_bound}, \texttt{Joint.simultaneous}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The formal proof takes a different route in four places.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item For Proposition~\ref{joint} it compares positive definite kernels on the space
+of sampled slips and displacements. This replaces the dual sum \eqref{dual} and the
+separate treatment of holes. The scalar test $s$ is paired with the full extension $PB$.
+\item The separation of clusters uses dyadic scales, and the cutoffs in the test
+stresses are defined by finite differences on the lattice.
+\item The upper bound in \eqref{pos} follows by averaging over multiples of one
+displacement of finite support with a Gaussian weight. It holds for all $\beta\ge1$ with
+$c=1/600$ and $C_{\delta,v}=\exp\{(1+\log(6/\min(1,\delta)))|v|^2/600\}$.
+\item The infinite-volume limit is taken in a product of closed cells. The conditional law
+at one vertex shows that the cell boundaries have probability zero.
+\end{itemize}
+The project has 106 modules and about $11{,}600$ lines. The theorem depends only on the
+axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
 \section{Open questions}
 Can orientational order be proved with nonlinear elasticity and finite
 rotations, or for unlabeled particles with a Lennard--Jones potential?
@@ -1599,6 +1656,10 @@ Arch. Ration. Mech. Anal. \textbf{178} (2005), 149--226.
 S.~Aumann.
 \doi{10.1007/s10955-015-1234-9}{Spontaneous breaking of rotational symmetry with arbitrary defects and a rigidity estimate}.
 J. Stat. Phys. \textbf{160} (2015), 168--208.
+\bibitem{Bai}
+X.~Bai.
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/6410}{Existence of the solid phase and dual-field delocalization in the two-dimensional vector Coulomb gas of dislocations}.
+Physics Commons, problem PC-90739, submission 6410 (24 December 2026).
 \bibitem{BCHMR}
 R.~Bauerschmidt, D.~Conache, M.~Heydenreich, F.~Merkl and S.~W.~W. Rolles.
 \doi{10.1007/s00023-019-00829-9}{Dislocation lines in three-dimensional solids at low temperature}.
@@ -1644,6 +1705,10 @@ Electron. J. Probab. \textbf{19} (2014), no.~111, 1--17.
 V.~Kharash and R.~Peled.
 The Fr\"ohlich--Spencer proof of the Berezinskii--Kosterlitz--Thouless transition.
 \arx{1711.04720v1} (2017).
+\bibitem{Mathlib}
+The mathlib Community.
+\doi{10.1145/3372885.3373824}{The Lean mathematical library}.
+Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs (CPP 2020), 367--381.
 \bibitem{MR}
 F.~Merkl and S.~W.~W. Rolles.
 \doi{10.1214/EJP.v14-671}{Spontaneous breaking of continuous rotational symmetry in two dimensions}.
@@ -1654,6 +1719,10 @@ N.~D. Mermin.
 Phys. Rev. \textbf{176} (1968), 250--254.
 Errata in Phys. Rev. B \doi{10.1103/PhysRevB.20.4762}{\textbf{20} (1979), 4762}
 and \doi{10.1103/PhysRevB.74.149902}{\textbf{74} (2006), 149902}.
+\bibitem{Lean}
+L.~de Moura and S.~Ullrich.
+\doi{10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}.
+Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. \textbf{12699}, Springer (2021), 625--635.
 \bibitem{NH}
 D.~R. Nelson and B.~I. Halperin.
 \doi{10.1103/PhysRevB.19.2457}{Dislocation-mediated melting in two dimensions}.
