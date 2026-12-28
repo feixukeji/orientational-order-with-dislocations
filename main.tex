@@ -65,8 +65,8 @@ factor are $O(e^{-c\beta}|k|^2)$. The zero-strain elastic response differs
 exponentially little from its bare value, and positional correlations obey
 two-sided power bounds in the bulk. The proof constructs discrete stresses
 which give a simultaneous lower bound on the elastic Gram matrix of
-separated neutral clusters. The theorem for the triangular crystal is also
-proved in Lean~4.
+separated neutral clusters. Theorems~\ref{main} and
+\ref{sqthm}--\ref{periodthm} are also proved in Lean~4.
 \end{abstract}
 
 \section{Order in a planar crystal}\label{intro}
@@ -1164,10 +1164,17 @@ range. This gives $\norm B\le C(\norm{K^{1/2}B}+\norm{B_c})$.
 The representation \eqref{split} therefore uses only the first extension
 coordinate and the face field, keeping the phonon bound uniform in $w_0$.
 For the positional upper bound use boundedness of $K$ on the logarithmic
-test. The conditional energy is local since $K$ has finite range, and
-\eqref{stability} gives the required positive definiteness on incident
-bond arrays. The uniform rotation has $K(0)R=0$, preserving the conditional
-laws. Finally $K(0)B_F$ is constant by direction, annihilates gradients
+test. For the conditional law write $B=X+Y$, with $X$ the restriction
+to the incident bonds and $Y$ the exterior field, each extended by zero.
+The elastic terms to keep are
+$\ip{X}{KX}/2+\ip{X}{KY}$. Only finitely many values of $Y$ enter.
+By \eqref{stability} and rigidity the quadratic part including the core
+lower bound is positive definite on the finite array $X$. The remaining
+linear terms can be absorbed in half of that quadratic form with a bounded
+error on compact sets of exterior data. Under rotation the change of
+conditional energy has linear part in $X$ equal to $t\ip{X}{K(0)R}=0$;
+the terms independent of $X$ cancel on normalization. Finally $K(0)B_F$
+is constant by direction, annihilates gradients
 of finite support and is bounded by $C|F_{\sym}|$. The path integration
 in Section~\ref{response}, with diagonal elimination on the square lattice,
 proves the asserted response estimate.
@@ -1185,6 +1192,17 @@ Adding an infinitesimal rigid rotation about the pinned vertex reaches
 this affine section uniquely. The induced Lebesgue measure has the same
 Jacobian for every slip. Define boundary rotations by averaging over
 the available unit bonds.
+
+Equivalently, pin the origin and write
+$\theta=\ip{B}{R}/\norm R^2$. Sum over all slips, take the other
+displacements in their fundamental cells, keep $0\le\theta<1$ and
+evaluate the observables after subtracting $\theta Jx$ from $u_x$.
+Indeed, after unfolding the cells in each slip class, translation by
+$tJx$ adds $t$ to $\theta$. The gradient of $\theta$ in the unpinned
+physical displacement coordinates is $d^*R/\norm R^2$ there.
+Integration in the normal direction thus gives the surface integral
+on \eqref{slice} upon multiplication by $\norm{d^*R}/\norm R^2$,
+with the pinned coordinate omitted. This constant cancels in expectations.
 
 \begin{thm}\label{freethm}
 Under \eqref{slice}, the distortion and orientation estimates and both
@@ -1236,9 +1254,14 @@ coordinate to the nearest side. Its contribution has coefficient
 $|Q|\le W$. Thus the same proof gives \eqref{cf} with zero extension.
 The dual difference on a boundary bond is precisely the signed interior
 value. For squares the diagonal elimination leading to \eqref{sqcost}
-includes these same boundary differences. Testing with plane waves
-costs $O(n^2|k|^2+n)$ because only $O(n)$ edges cross the boundary
-of the dual region. This gives the stated finite-volume correction,
+includes these same boundary differences. Index the cells by
+$\{0,\dots,n-1\}^2$. In the sum of squared dual differences the lower
+corner indices needed are in $\{0,\dots,n\}^2$. Except for the $4n$
+indices on its perimeter all neighbors are inside the box. A plane wave
+of unit amplitude costs $O(|k|^2)$ per interior index and $O(1)$ per
+perimeter index. The difference of the two triangle phases in a square
+costs $O(|k|^2)$ in squared norm, also on the boundary.
+Division by $n^2$ gives the stated finite-volume correction,
 which allows nonzero net Burgers vector.
 
 \paragraph{Uniform Korn constant.}
@@ -1353,6 +1376,10 @@ Paths for the same lift agree modulo the reciprocal phase since the
 circulations are lattice valued. These observables descend to the
 quotient, whereas a raw displacement character can change under a
 zero-energy winding.
+In the cell representation the quotient amounts to keeping
+$0\le\ip{B}{R}/\norm R^2<s_0/n$, with $s_0=\sqrt3$ on triangles
+and $s_0=1$ on squares. This is exactly one step of the primitive
+skew winding. The allowed wave vectors are those with $nk\in T^*$.
 
 \begin{thm}\label{periodthm}
 On this quotient the distortion and orientation bounds hold for $B^\circ$,
@@ -1369,7 +1396,7 @@ the minimizer is obtained by minimizing over periodic displacements
 with one vertex pinned, as in Section~\ref{reduction}. The conditional
 Gaussian gradient is perpendicular to $R$, since each directional
 difference sums to zero. Projecting the minimizer off $R$ changes neither
-its circulation nor its extension. Its range $E$ consists
+its circulation nor its extension. The range $E$ of $V$ consists
 of extensions of constant matrix fields, and $\cL$ is the lattice of
 their period increments in extension coordinates. Identifying a constant
 extension with $n$ times its per-cell values is an isometry under which
@@ -1589,52 +1616,51 @@ loss in \eqref{hess} under dilation. In the three-site box at $\beta=6$
 these numbers are $9.1701\cdot10^{-5}$ and $2.7265\cdot10^{-4}$.
 
 \section{Formal proof}\label{formal}
-The directory \texttt{lean/} contains a proof of Theorem~\ref{main} in
-Lean~4 \cite{Lean} with Mathlib \cite{Mathlib}. It has no unproved hypotheses.
-Theorems~\ref{sqthm}--\ref{periodthm} have written proofs only.
-
-The file \texttt{Orientation/Statement.lean} defines the model and states the
-theorem as the proposition \texttt{Theorem1}, using only notions from Mathlib.
-All slips are summed and each displacement is integrated over one cell, as
-described after \eqref{ham}. The statement includes positivity of the partition
-function and finiteness of all moments of the slips. Gibbs states are defined by the
-DLR equations for all nonempty finite vertex sets and all bounded measurable
-functions. The absolute constants are chosen before the core energy, the
-temperature and the region.
+The proofs use Lean~4 \cite{Lean} and Mathlib \cite{Mathlib}. In
+\texttt{lean/Orientation/}, the files \texttt{Statement.lean} and
+\texttt{StatementExtensions.lean} give the statements. The latter imports
+the models and energies from \texttt{General/}. The declarations below
+are in the namespace \texttt{Orientation}.
 \begin{center}
 \small
-\begin{tabular}{@{}ll@{}}
+\begin{tabular}{@{}lll@{}}
 \toprule
-Paper & Lean\\
+Paper & Model & Lean\\
 \midrule
-Theorem~\ref{main} & \texttt{main : Theorem1}\\
-\eqref{edge} and the bounds for $\omega_x$ & \texttt{EdgeBound}, \texttt{OrientationBound}\\
-\eqref{charge} & \texttt{ChargeBound}, \texttt{SpectrumBound}\\
-\eqref{elastic}, \eqref{pos} & \texttt{Response}, \texttt{PositionBound}\\
-infinite-volume state & \texttt{InfiniteState}, \texttt{DLR}, \texttt{InfiniteSpectrum}\\
-finite regions, all bounds & \texttt{finite\_volume}\\
-Proposition~\ref{joint} & \texttt{joint\_characteristic}\\
-Lemma~\ref{gramlemma} & \texttt{gram\_bound}, \texttt{Joint.simultaneous}\\
+Theorem~\ref{main} & Triangular crystal & \texttt{main : Theorem1}\\
+Theorem~\ref{sqthm} & Square crystal & \texttt{theorem4 : Theorem4}\\
+Theorem~\ref{finite} & Finite-range quadratic energy & \texttt{theorem5 : Theorem5}\\
+Theorem~\ref{freethm} & Free boundaries & \texttt{theorem6 : Theorem6}\\
+Theorem~\ref{periodthm} & Periodic windings & \texttt{theorem7 : Theorem7}\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The formal proof takes a different route in four places.
-\begin{itemize}
-\setlength{\itemsep}{2pt}
-\item For Proposition~\ref{joint} it compares positive definite kernels on the space
-of sampled slips and displacements. This replaces the dual sum \eqref{dual} and the
-separate treatment of holes. The scalar test $s$ is paired with the full extension $PB$.
-\item The separation of clusters uses dyadic scales, and the cutoffs in the test
-stresses are defined by finite differences on the lattice.
-\item The upper bound in \eqref{pos} follows by averaging over multiples of one
-displacement of finite support with a Gaussian weight. It holds for all $\beta\ge1$ with
-$c=1/600$ and $C_{\delta,v}=\exp\{(1+\log(6/\min(1,\delta)))|v|^2/600\}$.
-\item The infinite-volume limit is taken in a product of closed cells. The conditional law
-at one vertex shows that the cell boundaries have probability zero.
-\end{itemize}
-The project has 106 modules and about $11{,}600$ lines. The theorem depends only on the
-axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+For each geometry and elastic law the constants are chosen before
+$w_0,w,\beta$ and the region. The proofs include positivity of the partition
+function and finiteness of all slip moments. In infinite volume the DLR
+equations hold for all nonempty finite vertex sets and all bounded measurable
+functions. One matrix of spectral densities gives all four square structure factors.
+
+The proof compares positive definite kernels on slips and displacements
+and integrates over a fundamental domain. In the version of
+Proposition~\ref{joint} used here, $s$ pairs with $PB$.
+On squares the stresses use one subdivision with slips mapped to triangular
+lattice coordinates by $(x,y)\mapsto(4x-2y,4y-2x)$. Each triangle of the
+other subdivision contributes a separate positive definite factor.
+For finite-range energies \eqref{stability} follows from the symbol hypotheses.
+
+The free and periodic proofs share a separation argument. In a free box
+the scale of a nonneutral cluster includes the greatest depth of its points.
+The proof of \eqref{freekorn} uses discrete summation by parts and reflection.
+On the torus the test stresses constructed on the cover remain disjoint
+after projection. For $Y=\Pi A$, translation by a winding $\ell\in\cL$ gives
+$\E\exp\{\beta(\ip{Y}{\ell}-|\ell|^2/2)\}=1$. Together with the three dual
+basis cosine estimates, this controls $\E|Y|^2$ under the full Gibbs law.
+
+The file \texttt{Audit.lean} checks the five theorem types and every declaration
+in the 318 modules of \texttt{Orientation}. The only axioms used are
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 \section{Open questions}
 Can orientational order be proved with nonlinear elasticity and finite

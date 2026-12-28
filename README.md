@@ -2,7 +2,7 @@
 
 Xulei Sun, Yale University
 
-[Paper](main.pdf) · [LaTeX source](main.tex) · [Dislocation diagram](dislocations.tex) · [Stress diagram](stresses.tex) · [Lean proof](lean/README.md)
+[Paper](main.pdf) · [LaTeX source](main.tex) · [Dislocation diagram](dislocations.tex) · [Stress diagram](stresses.tex) · [Lean proofs](lean/README.md) · [Coverage](lean/COVERAGE.md)
 
 ## Results
 
@@ -12,7 +12,17 @@ Theorem 1 concerns the triangular Ariza–Ortiz crystal at low positive temperat
 - Both polarizations of the Burgers vector structure factor are bounded by $Ce^{-c\beta}|k|^2$ at fixed core stiffness. The elastic response differs exponentially little from the bare response. The affine derivative is taken at zero strain before the volume limit. Equation (7.4) explains the order of limits.
 - Reciprocal lattice position characters have two-sided power bounds in the bulk. In finite regions the lower bound also holds at the fixed boundary.
 
-Theorem 1 is on page 2. Sections 2–8 give its proof. Proposition 2 is the joint characteristic function bound and Lemma 3 is the simultaneous Gram matrix estimate. Theorems 4–7 treat square crystals with two independent diagonal slips, finite-range quadratic energies, free boundaries and periodic windings, respectively. Theorem 1 is also proved in Lean 4.
+Theorem 1 is on page 2. Sections 2–8 give its proof. Proposition 2 is the joint characteristic function bound and Lemma 3 is the simultaneous Gram matrix estimate.
+
+| Theorem | Model and boundary conditions | Lean proof |
+| --- | --- | --- |
+| 1 | Triangular spring crystal with fixed exterior | [`main`](lean/Orientation/Main.lean) |
+| 4 | Square crystal with independent slips on the two diagonals | [`theorem4`](lean/Orientation/Square/Main.lean) |
+| 5 | Finite-range quadratic energies on either lattice, under the symbol hypotheses of Section 10 | [`theorem5`](lean/Orientation/General/Main.lean) |
+| 6 | Free boxes on either lattice, with the overall rotation removed | [`theorem6`](lean/Orientation/Free/Main.lean) |
+| 7 | Periodic boxes on either lattice, counting each zero-energy winding orbit once | [`theorem7`](lean/Orientation/Periodic/Main.lean) |
+
+The fixed-exterior theorems include the infinite-volume Gibbs state. On free boxes the position bounds hold up to the boundary and the structure factor estimate includes a surface term of order $1/n$. On the torus the position character uses a specified shortest lift. The structure factor estimate holds at the allowed wave vectors, and the response estimate includes the winding fluctuations.
 
 ## Build the paper
 
@@ -24,9 +34,9 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex &&
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-## Lean proof of Theorem 1
+## Lean proofs
 
-[`lean/`](lean/README.md) contains a complete proof of Theorem 1 in Lean 4 with Mathlib, including the infinite-volume state. [`lean/Orientation/Statement.lean`](lean/Orientation/Statement.lean) contains the model and the statement. The theorem depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`. Theorems 4–7 have written proofs only.
+Lean 4.34.1 with Mathlib checks all five theorems. Start with the statements for [Theorem 1](lean/Orientation/Statement.lean) and [Theorems 4–7](lean/Orientation/StatementExtensions.lean). The [coverage table](lean/COVERAGE.md) lists the individual conclusions, hypotheses and proof files. The [audit](lean/axioms.txt) covers every declaration in the `Orientation` library. The only axioms used are `propext`, `Classical.choice` and `Quot.sound`.
 
 ```sh
 cd lean
@@ -35,7 +45,7 @@ lake build
 lake env lean Audit.lean
 ```
 
-This needs the Lean toolchain manager (elan) and network access for the Mathlib cache.
+This needs the Lean toolchain manager (elan) and network access for the Mathlib cache. With Mathlib already built, the [four-core clean build](lean/README.md#measured-build-time) took 689 seconds and the declaration audit took 7 seconds.
 
 ## Reproduce the numerical checks
 
@@ -53,6 +63,12 @@ The reference environment used CPython 3.11.11 and NumPy 2.3.5 on x86-64 Linux. 
 The script checks the one-site Fourier weight, discrete Airy self-energy, the interaction of two test stresses, and the angular far field of two and three charges. A slope requires two radii, so the first row of the slope table displays `nan`. Periodic elastic minimization uses a prescribed slip representative.
 
 The small-box check enumerates neutral configurations with total squared charge at most six. The largest sum retains 4,151,083 configurations. The reported truncation bounds cover the charge partition sum and the mean square rotation. The covariance and dilation diagnostics use the truncated law. Floating-point libraries can change the last digits, especially for residuals close to zero.
+
+## Changes since version 2
+
+- Added Lean proofs of Theorems 4–7 and updated Section 14.
+- Section 10 now writes out the interaction with exterior bonds in the conditional energy. Sections 11 and 12 specify the integration domains for the rotation and winding quotients. Section 11 also counts the boundary terms in the structure factor estimate.
+- The theorem statements are unchanged.
 
 ## Changes in version 2
 

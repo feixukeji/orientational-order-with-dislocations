@@ -1,41 +1,12 @@
 import Orientation
+import CheckAxioms
 
-/-! `main` proves the proposition `Theorem1` of `Orientation/Statement.lean`.
-Reductions used on the way keep their explicit hypotheses. -/
+/-! Check the five theorem types and print selected dependencies.
+The last command checks every declaration from every Orientation module. -/
 
 #check Orientation.Theorem1
 
--- Model, finite-volume rigidity, partition function and local moments
-#print axioms Orientation.edge_mem_iff
-#print axioms Orientation.face_up
-#print axioms Orientation.face_down
-#print axioms Orientation.curl_d
-#print axioms Orientation.curl_B
-#print axioms Orientation.inactive_curl
-#print axioms Orientation.inactive_B
-#print axioms Orientation.rigid
-#print axioms Orientation.coercive
-#print axioms Orientation.penalty_lower
-#print axioms Orientation.slipTail
-#print axioms Orientation.volume_cell
-#print axioms Orientation.slice_mass
-#print axioms Orientation.density_upper
-#print axioms Orientation.tilted_moment
-#print axioms Orientation.normalized
-#print axioms Orientation.local_normalized
-#print axioms Orientation.observable_moments
-#print axioms Orientation.Pd_injective
-#print axioms Orientation.closed_potential
-#print axioms Orientation.sum_curl
-#print axioms Orientation.adjoint
-#print axioms Orientation.charge_adjoint
-
--- Separation, Airy tests, Gram inequality and positivity
-#print axioms Orientation.convex_step
-#print axioms Orientation.airy_identity
-#print axioms Orientation.stress_pairing
-#print axioms Orientation.airy_pairing
-#print axioms Orientation.AiryTests.one_test
+-- Gram inequality and positivity
 #print axioms Orientation.gram_bound
 #print axioms Orientation.activity
 #print axioms Orientation.factor_pos
@@ -409,3 +380,13 @@ Reductions used on the way keep their explicit hypotheses. -/
 #print axioms Orientation.infinite_of_finite
 #check (Orientation.main : Orientation.Theorem1)
 #print axioms Orientation.main
+#check (Orientation.theorem4 : Orientation.Theorem4)
+#print axioms Orientation.theorem4
+#check (Orientation.theorem5 : Orientation.Theorem5)
+#print axioms Orientation.theorem5
+#check (Orientation.theorem6 : Orientation.Theorem6)
+#print axioms Orientation.theorem6
+#check (Orientation.theorem7 : Orientation.Theorem7)
+#print axioms Orientation.theorem7
+
+#audit_orientation

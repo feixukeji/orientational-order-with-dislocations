@@ -54,3 +54,11 @@ import Orientation.Joint.Tests
 import Orientation.Joint.Results
 import Orientation.Infinite
 import Orientation.Main
+import Orientation.StatementExtensions
+import Orientation.Square.Main
+import Orientation.General.Main
+import Orientation.Free.Spectrum
+import Orientation.Free.Geometry.PositionUpper
+import Orientation.Periodic.Reflection
+import Orientation.Free.Main
+import Orientation.Periodic.Main
